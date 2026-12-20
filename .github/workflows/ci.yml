@@ -1,10 +1,10 @@
 name: portal CI
 on:
   push:
-    branches:[ "main" ]
-  pull_rwquest:
+    branches: [ "main", "chore/portal-CI-workflow"]
+  pull_request:
     branches: [ "main"]
-permission:
+permissions:
   contents: read
 jobs:
   validate-portal:
