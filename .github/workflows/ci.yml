@@ -1,0 +1,23 @@
+name: portal CI
+on:
+  push:
+    branches:[ "main" ]
+  pull_rwquest:
+    branches: [ "main"]
+permission:
+  contents: read
+jobs:
+  validate-portal:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Validate HTML portal structure
+        run: |
+         test -f index.html
+         grep -q 'dir="rtl"' index.html
+         grep -qi 'charset="UTF-8"' index.html
+         grep -q '<form' index.html
+         grep -q 'type="date"' index.html
+         grep -q 'id="slot"' index.html
+         echo "portal index.html checks passed."
